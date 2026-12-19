@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}老师端 · 词林奇才{% endblock %}
+{% block page %}admin-login{% endblock %}
+{% block body %}
+<div class="admin-login-page">
+  <div class="admin-watermark">漢</div>
+  <section class="card admin-login-card">
+    <div class="brand center"><span class="brand-mark">漢</span><b>词林奇才</b><span class="brand-sub">Idiom Ace · 老师端</span></div>
+    <h1>老师登录</h1>
+    <p class="muted">管理题库、学生、申诉、战报和系统设置</p>
+    <form method="post" action="{{ url_for('admin.admin_login') }}" class="admin-login-form">
+      <label class="field"><span class="field-label">用户名</span>
+        <input class="input" name="username" value="{{ username or 'admin' }}" autocomplete="username" required>
+      </label>
+      <label class="field"><span class="field-label">密码</span>
+        <input class="input" type="password" name="password" {% if prefill_password %}value="{{ prefill_password }}"{% endif %} autocomplete="current-password" required>
+      </label>
+      {% if error %}<p class="msg error" role="alert">{{ error }}</p>{% endif %}
+      <button class="btn primary block" type="submit">进入老师工作台</button>
+    </form>
+    <p class="hint">默认账号 admin / admin123，首次使用请尽快修改密码。</p>
+  </section>
+</div>
+{% endblock %}
+{% block scripts %}{% endblock %}

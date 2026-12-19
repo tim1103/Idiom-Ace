@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#2563eb">
+  <meta name="format-detection" content="telephone=no">
+  <title>{% block title %}词林奇才 Idiom Ace · 对战{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('main.static', filename='css/app.css') }}">
+  <script>window.APP_BASE = {{ base_path|tojson }};</script>
+  {% block head %}{% endblock %}
+</head>
+<body data-page="{% block page %}{% endblock %}">
+  <div class="net-banner" id="netBanner" hidden>网络不稳，正在重连…</div>
+  {% block body %}{% endblock %}
+  <script src="{{ url_for('main.static', filename='vendor/socket.io.min.js') }}"></script>
+  <script src="{{ url_for('main.static', filename='js/common.js') }}"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}对战 · 词林奇才{% endblock %}
+{% block page %}battle{% endblock %}
+
+{% block body %}
+<header class="battle-top">
+  <button class="btn ghost small" id="backBtn" type="button">← 返回大厅</button>
+  <div class="battle-head">
+    <span class="battle-activity" id="activityName">知识对战</span>
+    <span class="battle-phase" id="phaseLabel">准备中</span>
+  </div>
+  <div class="battle-progress">
+    <span id="progressText">第 1 / 6 题</span>
+    <div class="progress-track"><i id="progressBar"></i></div>
+  </div>
+  <div class="timer" id="timer" aria-live="polite">30</div>
+</header>
+
+<main class="battle-main">
+  <aside class="side side-me" id="sideMe"></aside>
+
+  <section class="question-card card" id="questionCard">
+    <div class="q-head">
+      <span class="q-no" id="qNo">第 1 题</span>
+      <span class="q-tag" id="qTag"></span>
+    </div>
+    <h2 class="q-stem" id="qStem">等待对手进入…</h2>
+    <div class="options" id="options"></div>
+    <div class="q-foot" id="qFoot">
+      <p class="muted">两人到齐后立刻开打。</p>
+    </div>
+  </section>
+
+  <aside class="side side-opp" id="sideOpp"></aside>
+</main>
+
+<footer class="battle-foot">
+  <span class="net-text" id="netText">网络正常</span>
+  <span class="foot-hint" id="footHint">点选项即锁定，不能反悔</span>
+  <button class="btn ghost small" id="helpBtn" type="button">玩法</button>
+</footer>
+
+<div class="countdown-overlay" id="countdownOverlay" hidden><span id="countdownNum">3</span></div>
+<div class="result-screen" id="resultScreen" hidden></div>
+<div class="modal" id="modal" hidden></div>
+<div class="toast" id="toast" hidden></div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('main.static', filename='js/battle.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,19 @@
+{
+  "host": "0.0.0.0",
+  "port": 8792,
+  "base_path": "/battle/",
+  "secret_key": "please-change-me-to-a-long-random-string",
+  "admin_user": "admin",
+  "admin_password": "change-me-please",
+  "db_path": "data/battle.db",
+  "question_time": 30,
+  "pk_questions": 6,
+  "training_questions": 10,
+  "reconnect_grace": 45,
+  "max_connections": 1500,
+  "slow_request_ms": 800,
+  "login_rate_per_min": 20,
+  "answer_rate_ms": 200,
+  "log_level": "INFO",
+  "seed_demo": true
+}

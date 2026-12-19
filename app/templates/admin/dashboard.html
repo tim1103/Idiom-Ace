@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}老师工作台 · 词林奇才{% endblock %}
+{% block page %}admin{% endblock %}
+
+{% block body %}
+<div class="admin-shell">
+  <aside class="admin-side">
+    <div class="admin-brand">
+      <span class="brand-mark">漢</span>
+      <div><b>词林奇才</b><span>Idiom Ace · 老师端</span></div>
+    </div>
+    <nav class="admin-nav">
+      <button class="active" data-section="overview" type="button">① 数据概览</button>
+      <button data-section="monitor" type="button">② 对战监控</button>
+      <button data-section="questions" type="button">③ 题库管理</button>
+      <button data-section="students" type="button">④ 学生管理</button>
+      <button data-section="appeals" type="button">⑤ 申诉处理</button>
+      <button data-section="ai" type="button">⑥ AI 问答</button>
+      <button data-section="reports" type="button">⑦ 战报管理</button>
+      <button data-section="settings" type="button">⑧ 系统设置</button>
+    </nav>
+    <div class="admin-side-foot">
+      <a class="btn ghost small" href="{{ url_for('main.index') }}" target="_blank" rel="noopener">打开学生端</a>
+      <button class="btn ghost small" id="adminLogout" type="button">退出登录</button>
+      <span class="admin-user" id="adminUser">{{ admin_user }}</span>
+    </div>
+  </aside>
+
+  <main class="admin-main">
+    <header class="admin-head">
+      <h1 id="sectionTitle">数据概览</h1>
+      <div class="admin-head-right">
+        <span class="live-dot" id="liveStatus">● 实时</span>
+        <button class="btn ghost small" id="refreshBtn" type="button">刷新</button>
+      </div>
+    </header>
+    <div class="admin-content" id="adminContent"></div>
+  </main>
+</div>
+<div class="modal" id="modal" hidden></div>
+<div class="toast" id="toast" hidden></div>
+{% endblock %}
+
+{% block scripts %}
+<script>window.ADMIN_CSRF = {{ csrf|tojson }};</script>
+<script src="{{ url_for('main.static', filename='js/admin.js') }}"></script>
+{% endblock %}

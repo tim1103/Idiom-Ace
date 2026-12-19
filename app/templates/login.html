@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+{% block title %}登录 · 词林奇才{% endblock %}
+{% block page %}login{% endblock %}
+
+{% block body %}
+<div class="login-page">
+  <header class="login-brand">
+    <div class="brand-mark">漢</div>
+    <div>
+      <h1>词林奇才</h1>
+      <p>Idiom Ace · 对战</p>
+    </div>
+  </header>
+
+  <section class="card login-card" id="loginCard" aria-labelledby="loginTitle">
+    <div class="login-hero">
+      <div class="login-icon">⚔</div>
+      <h2 id="loginTitle">欢迎回到战场</h2>
+      <p>请输入学号和密码开始对战。</p>
+    </div>
+
+    <label class="field" for="studentNo">
+      <span class="field-label">学号</span>
+      <input id="studentNo" class="input" type="text" inputmode="none" pattern="[0-9]*"
+             autocomplete="off" readonly placeholder="纯数字，如 2024001" maxlength="12">
+    </label>
+
+    <label class="field" for="password">
+      <span class="field-label">密码</span>
+      <input id="password" class="input" type="password" inputmode="none" pattern="[0-9]*"
+             autocomplete="off" readonly placeholder="默认初始密码 123456" maxlength="12">
+    </label>
+
+    <label class="check">
+      <input type="checkbox" id="remember" checked>
+      <span>记住我（下次自动登录）</span>
+    </label>
+
+    <button class="btn primary block" id="loginBtn" type="button">进入战场 →</button>
+    <p class="hint">首次登录需把初始密码 123456 改为自己的密码。</p>
+    <p class="msg" id="loginMsg" role="alert"></p>
+  </section>
+
+  <section class="card login-card hidden" id="changeCard" aria-labelledby="changeTitle">
+    <div class="login-hero">
+      <div class="login-icon">🔑</div>
+      <h2 id="changeTitle">设置你的密码</h2>
+      <p>初始密码太简单了，换一个 6 位以上的数字密码吧。</p>
+    </div>
+    <label class="field" for="newPwd">
+      <span class="field-label">新密码（以后都用新密码）</span>
+      <input id="newPwd" class="input" type="password" inputmode="none" pattern="[0-9]*"
+             autocomplete="off" readonly placeholder="至少 6 位数字" maxlength="12">
+    </label>
+    <label class="field" for="newPwd2">
+      <span class="field-label">再输一遍确认</span>
+      <input id="newPwd2" class="input" type="password" inputmode="none" pattern="[0-9]*"
+             autocomplete="off" readonly placeholder="再输一遍" maxlength="12">
+    </label>
+    <button class="btn primary block" id="changeBtn" type="button">确认修改 →</button>
+    <p class="msg" id="changeMsg" role="alert"></p>
+  </section>
+
+  <p class="login-foot">提示：点输入框会弹出数字键盘，点「收起」关闭键盘。</p>
+</div>
+
+<div class="keypad-backdrop" id="keypadBackdrop" hidden></div>
+<div class="keypad" id="keypad" hidden role="group" aria-label="数字键盘">
+  <div class="keypad-head"><span id="keypadTitle">数字键盘</span><button id="keypadClose" class="keypad-close" type="button">收起</button></div>
+  <div class="keypad-grid">
+    <button class="key" data-key="1" type="button">1</button>
+    <button class="key" data-key="2" type="button">2</button>
+    <button class="key" data-key="3" type="button">3</button>
+    <button class="key" data-key="4" type="button">4</button>
+    <button class="key" data-key="5" type="button">5</button>
+    <button class="key" data-key="6" type="button">6</button>
+    <button class="key" data-key="7" type="button">7</button>
+    <button class="key" data-key="8" type="button">8</button>
+    <button class="key" data-key="9" type="button">9</button>
+    <button class="key key-del" data-key="del" type="button">删除</button>
+    <button class="key" data-key="0" type="button">0</button>
+    <button class="key key-ok" data-key="ok" type="button">收起</button>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('main.static', filename='js/login.js') }}"></script>
+{% endblock %}

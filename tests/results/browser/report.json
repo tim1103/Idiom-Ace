@@ -1,0 +1,141 @@
+{
+  "started_at": "2026-12-17 15:02:37",
+  "base": "http://127.0.0.1:8792",
+  "path": "/battle/",
+  "viewport": {
+    "width": 960,
+    "height": 543,
+    "dpr": 2,
+    "touch": true
+  },
+  "checks": [
+    {
+      "name": "DPR is 2",
+      "ok": true,
+      "detail": "2"
+    },
+    {
+      "name": "login viewport is 960x543",
+      "ok": true,
+      "detail": "{\"sw\": 960, \"sh\": 543, \"w\": 960, \"h\": 543, \"card\": 413.109375, \"btn\": 48}"
+    },
+    {
+      "name": "login has no horizontal scroll",
+      "ok": true,
+      "detail": "960"
+    },
+    {
+      "name": "login button is touch sized",
+      "ok": true,
+      "detail": "48"
+    },
+    {
+      "name": "numeric keypad opens",
+      "ok": true,
+      "detail": "{\"h\": 261, \"bottom\": 543, \"top\": 282}"
+    },
+    {
+      "name": "student A logged in",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "student B logged in",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "lobby has no horizontal scroll",
+      "ok": true,
+      "detail": "960"
+    },
+    {
+      "name": "three mode cards with large tap targets",
+      "ok": true,
+      "detail": "[{\"w\": 301.328125, \"h\": 124}, {\"w\": 301.328125, \"h\": 124}, {\"w\": 301.34375, \"h\": 124}]"
+    },
+    {
+      "name": "leaderboard rendered",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "no :hover CSS rules (touch only)",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "no title tooltip attributes",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "training hall shows stats",
+      "ok": true,
+      "detail": "🔰 新手训练营 |  | 练过 0 局 · 训练分 0 · 总分 0 |  | AI 难度：简单（练得越多，AI 越强）。每掌握一道新题"
+    },
+    {
+      "name": "battle has no horizontal scroll",
+      "ok": true,
+      "detail": "960"
+    },
+    {
+      "name": "options are touch sized",
+      "ok": true,
+      "detail": "[{\"w\": 278, \"h\": 78}, {\"w\": 278, \"h\": 78}, {\"w\": 278, \"h\": 78}, {\"w\": 278, \"h\": 78}]"
+    },
+    {
+      "name": "answer locks all options",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "two clients share one room",
+      "ok": true,
+      "detail": "2322"
+    },
+    {
+      "name": "reconnect keeps the room",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "result screen shown",
+      "ok": true,
+      "detail": "平局"
+    },
+    {
+      "name": "rematch opens a new room",
+      "ok": true,
+      "detail": "http://127.0.0.1:8792/battle/room/?code=4564"
+    },
+    {
+      "name": "third student cannot join a full room",
+      "ok": true,
+      "detail": "进不了房间"
+    },
+    {
+      "name": "backpack shows wrong questions",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "backpack AI answers",
+      "ok": true,
+      "detail": "🤖 正确答案是「诚心诚意地邀请、拜访人才」。刘备三次到隆中拜访诸葛亮，请他出山，比喻诚心诚意地邀请人才。其他选项和题干的"
+    },
+    {
+      "name": "appeal submitted",
+      "ok": true,
+      "detail": "已提交申诉，等老师核对"
+    },
+    {
+      "name": "maintenance overlay visible",
+      "ok": true,
+      "detail": ""
+    }
+  ],
+  "passed": 25,
+  "failed": 0,
+  "console_errors": []
+}

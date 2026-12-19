@@ -1,0 +1,90 @@
+{
+  "meta": {
+    "base": "http://127.0.0.1:8792",
+    "path": "/battle/",
+    "count": 20,
+    "mode": "active",
+    "duration_s": 20,
+    "ramp_s": 5,
+    "started_at": "2026-12-17 14:52:16",
+    "host": "c-6b23f489-132a76bb-c9e4339b867f",
+    "cpu_count": 2
+  },
+  "counts": {
+    "clients": 20,
+    "login_ok": 20,
+    "connect_ok": 20,
+    "auth_ok": 20,
+    "answers": 68,
+    "battles": 20,
+    "errors": 0,
+    "timeouts": 0,
+    "reconnects": 0
+  },
+  "errors": {},
+  "latency": {
+    "login_ms": {
+      "n": 20,
+      "avg": 5.03,
+      "p50": 4.78,
+      "p95": 6.24,
+      "p99": 7.12,
+      "max": 7.34
+    },
+    "connect_ms": {
+      "n": 20,
+      "avg": 2.5,
+      "p50": 2.5,
+      "p95": 2.8,
+      "p99": 2.98,
+      "max": 3.02
+    },
+    "auth_ms": {
+      "n": 20,
+      "avg": 1.1,
+      "p50": 0.99,
+      "p95": 1.36,
+      "p99": 2.56,
+      "max": 2.86
+    },
+    "ack_ms": {
+      "n": 68,
+      "avg": 1.38,
+      "p50": 1.33,
+      "p95": 1.98,
+      "p99": 2.41,
+      "max": 2.63
+    },
+    "result_ms": {
+      "n": 60,
+      "avg": 0.54,
+      "p50": 0.44,
+      "p95": 1.09,
+      "p99": 1.19,
+      "max": 1.22
+    },
+    "ping_ms": {
+      "n": 0
+    }
+  },
+  "health_samples": [
+    {
+      "t": 1797519112.9,
+      "online": 0,
+      "connections": 0,
+      "rooms": 0,
+      "active_rooms": 0,
+      "in_battle": 0,
+      "rss_mb": 79.6
+    },
+    {
+      "t": 1797519122.9,
+      "online": 20,
+      "connections": 20,
+      "rooms": 10,
+      "active_rooms": 10,
+      "in_battle": 20,
+      "rss_mb": 81.1
+    }
+  ]
+}

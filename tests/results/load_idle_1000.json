@@ -1,0 +1,94 @@
+{
+  "meta": {
+    "base": "http://127.0.0.1:8792",
+    "path": "/battle/",
+    "count": 1000,
+    "mode": "idle",
+    "duration_s": 30,
+    "ramp_s": 20,
+    "started_at": "2026-12-15 15:46:43",
+    "host": "c-6b214186-13a502bb-7ec58d07f4f2",
+    "cpu_count": 2
+  },
+  "counts": {
+    "clients": 1000,
+    "login_ok": 1000,
+    "connect_ok": 1000,
+    "auth_ok": 1000,
+    "answers": 0,
+    "battles": 0,
+    "errors": 0,
+    "timeouts": 0,
+    "reconnects": 0
+  },
+  "errors": {},
+  "latency": {
+    "login_ms": {
+      "n": 1000,
+      "avg": 4.48,
+      "p50": 4.08,
+      "p95": 5.2,
+      "p99": 10.63,
+      "max": 53.63
+    },
+    "connect_ms": {
+      "n": 1000,
+      "avg": 8.41,
+      "p50": 2.03,
+      "p95": 3.1,
+      "p99": 9.33,
+      "max": 2003.17
+    },
+    "auth_ms": {
+      "n": 1000,
+      "avg": 1.05,
+      "p50": 0.9,
+      "p95": 1.48,
+      "p99": 2.45,
+      "max": 52.87
+    },
+    "ack_ms": {
+      "n": 0
+    },
+    "result_ms": {
+      "n": 0
+    },
+    "ping_ms": {
+      "n": 1462,
+      "avg": 0.89,
+      "p50": 0.65,
+      "p95": 1.51,
+      "p99": 4.46,
+      "max": 54.57
+    }
+  },
+  "health_samples": [
+    {
+      "t": 1797349548.9,
+      "online": 0,
+      "connections": 0,
+      "rooms": 0,
+      "active_rooms": 0,
+      "in_battle": 0,
+      "rss_mb": 80.2
+    },
+    {
+      "t": 1797349558.9,
+      "online": 471,
+      "connections": 471,
+      "rooms": 0,
+      "active_rooms": 0,
+      "in_battle": 0,
+      "rss_mb": 107.5
+    },
+    {
+      "t": 1797349568.9,
+      "online": 942,
+      "connections": 942,
+      "rooms": 0,
+      "active_rooms": 0,
+      "in_battle": 0,
+      "rss_mb": 141.6
+    }
+  ]
+}

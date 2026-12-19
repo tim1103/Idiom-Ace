@@ -1,0 +1,112 @@
+{% extends "base.html" %}
+{% block title %}战场大厅 · 词林奇才{% endblock %}
+{% block page %}lobby{% endblock %}
+
+{% block body %}
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-mark">漢</span>
+    <b>词林奇才</b>
+    <span class="brand-sub">Idiom Ace · 对战</span>
+  </div>
+  <div class="topbar-title">战场大厅</div>
+  <div class="topbar-right">
+    <span class="who" id="who"></span>
+    <button class="btn ghost small" id="helpBtn" type="button">？玩法</button>
+    <button class="btn ghost small" id="pwdBtn" type="button">改密码</button>
+    <button class="btn ghost small" id="logoutBtn" type="button">退出</button>
+  </div>
+</header>
+
+<main class="lobby">
+  <section class="hero card">
+    <div class="hero-main">
+      <p class="eyebrow">当前活动：<span id="activityName">知识对战</span></p>
+      <h1>词林奇才</h1>
+      <p class="hero-sub" id="heroHint">AI 陪练 10 题，练熟了再上场 PK</p>
+    </div>
+    <div class="hero-profile">
+      <div class="avatar">我</div>
+      <div class="hero-id"><b id="myName"></b><span id="myClass"></span></div>
+    </div>
+  </section>
+
+  <div class="status-strip" id="statusStrip"></div>
+
+  <section class="modes" aria-label="玩法">
+    <button class="mode-card" data-mode="random" type="button" id="modeRandom">
+      <span class="mode-icon">⚔</span>
+      <b id="randomTitle">随机PK</b>
+      <span class="mode-desc" id="randomDesc">抢答同一题 · 比总分</span>
+      <em class="mode-cta" id="randomCta">进入</em>
+    </button>
+    <button class="mode-card" data-mode="revival" type="button" id="modeRevival">
+      <span class="mode-icon">🔁</span>
+      <b>复活模式</b>
+      <span class="mode-desc">AI 对练消错题 · 清一题 5 分 × 系数</span>
+      <em class="mode-cta">进入</em>
+    </button>
+    <button class="mode-card" data-mode="training" type="button" id="modeTraining">
+      <span class="mode-icon">🔰</span>
+      <b>新手训练营</b>
+      <span class="mode-desc">和 AI 陪练 · 练熟再上场</span>
+      <em class="mode-cta">进入</em>
+    </button>
+  </section>
+
+  <section class="rules-row">
+    <article class="card rule-card">
+      <h3>先记规则</h3>
+      <ul>
+        <li><b>随机PK</b>：先答对 <b>+10</b>；答错 <b>自己 −5、对方 +5</b>；两人都答对也只看谁先答对；每题限时比总分。</li>
+        <li><b>训练营</b>：每掌握一道新题 <b>5 分</b>（同一题只算一次）。</li>
+        <li><b>复活模式</b>：只练错题，同一题最近两次答对即掌握，每清掉一道 <b>5 分 × 系数</b>。</li>
+      </ul>
+    </article>
+    <article class="card rule-card">
+      <h3>总分怎么算</h3>
+      <p class="formula">总分 = 训练分 + 对战分 − 未掌握错题数 × 系数 + 消除分</p>
+      <p class="muted small">系数：累计 500 以内 ×1，501–1000 ×2，1000 以上 ×3。错题会一直拖后腿，记得去背包清掉。</p>
+    </article>
+  </section>
+
+  <section class="grid4">
+    <article class="card panel">
+      <header><span>🏆 排行榜 · 前 5 名</span><small>练X·打Y</small></header>
+      <div id="leaderboard" class="leaderboard"></div>
+      <p class="panel-note">总分含训练分（同题只算一次）</p>
+    </article>
+
+    <article class="card panel">
+      <header><span>⚔ 挑战学霸</span><small>每天 1 次 / 人</small></header>
+      <div id="classHonor" class="class-honor"></div>
+      <div id="waitingList" class="waiting-list"></div>
+      <p class="panel-note">只有正在等待的同学可以挑战；每天最多挑战 10 人。</p>
+    </article>
+
+    <article class="card panel">
+      <header><span>🏁 班级战况</span><small id="classTotal"></small></header>
+      <div id="classStats" class="class-stats"></div>
+      <p class="legend">红 = 在战 · 灰 = 未在战 · 黑 = 今天被击败</p>
+    </article>
+
+    <article class="card panel backpack-panel">
+      <header><span>🎒 我的黑历史</span><small id="wrongCount"></small></header>
+      <p class="panel-text">答错的题都收在这里，掌握两次就能移出。</p>
+      <button class="btn primary block" id="backpackBtn" type="button">打开背包 / 查看错题 · 问 AI · 申诉</button>
+      <div id="backpackSummary" class="backpack-summary"></div>
+    </article>
+  </section>
+</main>
+
+<div class="war-banner" id="warBanner" hidden></div>
+<div class="recruit" id="recruit" hidden></div>
+<div class="overlay" id="overlay" hidden></div>
+<div class="drawer" id="drawer" hidden></div>
+<div class="modal" id="modal" hidden></div>
+<div class="toast" id="toast" hidden></div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('main.static', filename='js/lobby.js') }}"></script>
+{% endblock %}
